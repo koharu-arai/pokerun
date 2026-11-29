@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+# アイコンPNGはビルド前に scripts/gen-icons.mjs が生成する
+/app/icon.png
+/app/apple-icon.png
+/public/icons/*.png
+*.log
+.DS_Store
