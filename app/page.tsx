@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import FormDesigner from "./FormDesigner";
 import ExportFileButton from "./ExportFileButton";
 import { LANG_DEFAULT_FILES } from "./export-file";
 
@@ -170,13 +169,11 @@ type RunResult = {
 
 const LS = {
   lang: "pokerun:lang",
-  mode: "pokerun:mode",
   code: (id: string) => `pokerun:code:${id}`,
   stdin: (id: string) => `pokerun:stdin:${id}`,
 };
 
 export default function Home() {
-  const [mode, setMode] = useState<"code" | "form">("code");
   const [langId, setLangId] = useState("cpp");
   const [code, setCode] = useState(LANGS[0].sample);
   const [stdin, setStdin] = useState(LANGS[0].defaultStdin);
@@ -190,8 +187,6 @@ export default function Home() {
   // 端末に保存された状態を復元する
   useEffect(() => {
     try {
-      const savedMode = localStorage.getItem(LS.mode);
-      if (savedMode === "form" || savedMode === "code") setMode(savedMode);
       const savedLang = localStorage.getItem(LS.lang);
       const lang = LANGS.find((l) => l.id === savedLang) ?? LANGS[0];
       setLangId(lang.id);
@@ -236,13 +231,6 @@ export default function Home() {
     }
   };
 
-  const switchMode = (m: "code" | "form") => {
-    setMode(m);
-    try {
-      localStorage.setItem(LS.mode, m);
-    } catch {}
-  };
-
   // 指定した言語・コード・標準入力をエディタに読み込む（学ぶ／保存ページ共通）
   const loadIntoEditor = (
     targetLangId: string,
@@ -251,14 +239,12 @@ export default function Home() {
   ) => {
     const lang = LANGS.find((l) => l.id === targetLangId);
     if (!lang) return;
-    setMode("code");
     setLangId(lang.id);
     setCode(newCode);
     setStdin(newStdin);
     setResult(null);
     setError(null);
     try {
-      localStorage.setItem(LS.mode, "code");
       localStorage.setItem(LS.lang, lang.id);
       localStorage.setItem(LS.code(lang.id), newCode);
       localStorage.setItem(LS.stdin(lang.id), newStdin);
@@ -362,31 +348,7 @@ export default function Home() {
         />
       )}
 
-      <div className="mode-tabs" role="tablist" aria-label="モード切替">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "code"}
-          className={mode === "code" ? "mode-tab active" : "mode-tab"}
-          onClick={() => switchMode("code")}
-        >
-          ⌨️ コード
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "form"}
-          className={mode === "form" ? "mode-tab active" : "mode-tab"}
-          onClick={() => switchMode("form")}
-        >
-          🪟 フォーム
-        </button>
-      </div>
-
-      {mode === "form" ? (
-        <FormDesigner />
-      ) : (
-        <>
+      <>
           <label className="section-label lang-select-label" htmlFor="lang-select">
             言語
           </label>
@@ -500,12 +462,11 @@ export default function Home() {
               )}
             </div>
           </div>
-        </>
-      )}
+      </>
 
       <footer className="app-footer">
         <p>
-          コードとフォームは、この端末に自動保存されます。
+          コードは、この端末に自動保存されます。
           <br />
           ホーム画面に追加するとアプリのように使えます。
         </p>
