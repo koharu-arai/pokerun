@@ -8,6 +8,8 @@ import {
   type SavedItem,
   type SavedStore,
 } from "./saved-store";
+import ExportFileButton from "./ExportFileButton";
+import { defaultFileNameForItem } from "./export-file";
 
 export type CurrentCode = {
   langId: string;
@@ -370,6 +372,16 @@ export default function SavedPanel({ current, langLabel, onClose, onLoad }: Prop
                         </button>
                       )}
                     </div>
+                    <ExportFileButton
+                      code={item.code}
+                      langId={item.langId}
+                      defaultFileName={defaultFileNameForItem(
+                        item.name,
+                        item.langId
+                      )}
+                      variant="mini"
+                      label="📄 ファイル書き出し"
+                    />
                   </div>
                 );
               })}

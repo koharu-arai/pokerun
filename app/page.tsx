@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import FormDesigner from "./FormDesigner";
+import ExportFileButton from "./ExportFileButton";
+import { LANG_DEFAULT_FILES } from "./export-file";
 
 const CodeEditor = dynamic(() => import("./CodeEditor"), {
   ssr: false,
@@ -439,6 +441,12 @@ export default function Home() {
               "▶ 実行する"
             )}
           </button>
+
+          <ExportFileButton
+            code={code}
+            langId={langId}
+            defaultFileName={LANG_DEFAULT_FILES[langId] ?? "main.txt"}
+          />
 
           <div className="console" aria-live="polite">
             <div className="console-header">
