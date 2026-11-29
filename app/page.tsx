@@ -9,6 +9,10 @@ const CodeEditor = dynamic(() => import("./CodeEditor"), {
   loading: () => <div className="editor-loading">エディタを読み込み中…</div>,
 });
 
+const LearnPanel = dynamic(() => import("./LearnPanel"), { ssr: false });
+
+const SavedPanel = dynamic(() => import("./SavedPanel"), { ssr: false });
+
 type LangDef = {
   id: string;
   label: string;
@@ -177,6 +181,8 @@ export default function Home() {
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [learnOpen, setLearnOpen] = useState(false);
+  const [savedOpen, setSavedOpen] = useState(false);
   const hydratedRef = useRef(false);
 
   // 端末に保存された状態を復元する
@@ -235,6 +241,37 @@ export default function Home() {
     } catch {}
   };
 
+  // 指定した言語・コード・標準入力をエディタに読み込む（学ぶ／保存ページ共通）
+  const loadIntoEditor = (
+    targetLangId: string,
+    newCode: string,
+    newStdin: string
+  ) => {
+    const lang = LANGS.find((l) => l.id === targetLangId);
+    if (!lang) return;
+    setMode("code");
+    setLangId(lang.id);
+    setCode(newCode);
+    setStdin(newStdin);
+    setResult(null);
+    setError(null);
+    try {
+      localStorage.setItem(LS.mode, "code");
+      localStorage.setItem(LS.lang, lang.id);
+      localStorage.setItem(LS.code(lang.id), newCode);
+      localStorage.setItem(LS.stdin(lang.id), newStdin);
+    } catch {}
+    setLearnOpen(false);
+    setSavedOpen(false);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0 });
+    }
+  };
+
+  // 「学ぶ」コーナーのレッスンをエディタに読み込む
+  const tryLesson = (targetLangId: string, lessonCode: string, lessonStdin: string) =>
+    loadIntoEditor(targetLangId, lessonCode, lessonStdin);
+
   const resetSample = () => {
     const lang = LANGS.find((l) => l.id === langId) ?? LANGS[0];
     handleCodeChange(lang.sample);
@@ -281,11 +318,47 @@ export default function Home() {
       <header className="app-header">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icons/icon-192.png" alt="ポケランのアイコン" className="app-icon" />
-        <div>
-          <h1>ポケラン</h1>
-          <p className="subtitle">PokeRun ― スマホでプログラミング</p>
+        <h1>ポケラン</h1>
+        <div className="header-actions">
+          <button
+            type="button"
+            className="learn-open-btn"
+            onClick={() => setSavedOpen(true)}
+          >
+            💾 保存
+          </button>
+          <button
+            type="button"
+            className="learn-open-btn"
+            onClick={() => setLearnOpen(true)}
+          >
+            📚 学ぶ
+          </button>
         </div>
       </header>
+
+      {learnOpen && (
+        <LearnPanel
+          initialLang={langId}
+          onClose={() => setLearnOpen(false)}
+          onTryCode={tryLesson}
+        />
+      )}
+
+      {savedOpen && (
+        <SavedPanel
+          current={{
+            langId,
+            langLabel:
+              LANGS.find((l) => l.id === langId)?.label ?? langId,
+            code,
+            stdin,
+          }}
+          langLabel={(id) => LANGS.find((l) => l.id === id)?.label ?? id}
+          onClose={() => setSavedOpen(false)}
+          onLoad={(item) => loadIntoEditor(item.langId, item.code, item.stdin)}
+        />
+      )}
 
       <div className="mode-tabs" role="tablist" aria-label="モード切替">
         <button
@@ -312,20 +385,22 @@ export default function Home() {
         <FormDesigner />
       ) : (
         <>
-          <div className="lang-chips" role="tablist" aria-label="言語選択">
+          <label className="section-label lang-select-label" htmlFor="lang-select">
+            言語
+          </label>
+          <select
+            id="lang-select"
+            className="lang-select"
+            value={langId}
+            onChange={(e) => switchLang(e.target.value)}
+            aria-label="言語選択"
+          >
             {LANGS.map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                role="tab"
-                aria-selected={l.id === langId}
-                className={l.id === langId ? "chip chip-active" : "chip"}
-                onClick={() => switchLang(l.id)}
-              >
+              <option key={l.id} value={l.id}>
                 {l.label}
-              </button>
+              </option>
             ))}
-          </div>
+          </select>
 
           <CodeEditor value={code} language={langId} onChange={handleCodeChange} />
 
