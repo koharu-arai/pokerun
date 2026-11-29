@@ -1,0 +1,86 @@
+{
+  "id": "go",
+  "label": "Go",
+  "questions": [
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(7 / 2)\n}",
+      "choices": [
+        "3.5",
+        "3",
+        "4",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "整数どうしの割り算は小数部分が切り捨てられるので 3 です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tprice := 150\n\tcount := 3\n\tfmt.Println(\"合計は\", price*count, \"円です\")\n}",
+      "choices": [
+        "合計は150円です",
+        "合計は 450 円です",
+        "合計は450円です",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "Println は並べた値の間にスペースを入れて表示します。150 × 3 = 450 なので「合計は 450 円です」です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 1; i <= 3; i++ {\n\t\tfmt.Println(i, \"回目\")\n\t}\n}",
+      "choices": [
+        "1回目\n2回目\n3回目",
+        "1 回目\n2 回目\n3 回目",
+        "0 回目\n1 回目\n2 回目",
+        "1 回目\n2 回目"
+      ],
+      "answer": 1,
+      "explanation": "Println は値の間にスペースを入れるので「1 回目」のように表示されます。i は 1、2、3 です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tscore := 85\n\tif score >= 80 {\n\t\tfmt.Println(\"合格です！\")\n\t} else {\n\t\tfmt.Println(\"もう少しがんばりましょう\")\n\t}\n}",
+      "choices": [
+        "合格です！",
+        "もう少しがんばりましょう",
+        "何も表示されない",
+        "エラーになる"
+      ],
+      "answer": 0,
+      "explanation": "score は 85 で 80 以上なので、if の中の「合格です！」が表示されます。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc add(a int, b int) int {\n\treturn a + b\n}\n\nfunc main() {\n\tresult := add(10, 25)\n\tfmt.Println(\"10 + 25 =\", result)\n}",
+      "choices": [
+        "10 + 25 =35",
+        "10 + 25 = 35",
+        "35",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "add(10, 25) は 35 を返し、Println がスペースを入れて「10 + 25 = 35」と表示します。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttotal := 0\n\tfor i := 1; i <= 5; i++ {\n\t\ttotal += i\n\t}\n\tfmt.Println(total)\n}",
+      "expected": "15",
+      "explanation": "1 + 2 + 3 + 4 + 5 = 15 です。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムに「たろう」と入力したときの実行結果（標準出力）を書いてください。",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar name string\n\tfmt.Println(\"名前を入力してください\")\n\tfmt.Scan(&name)\n\tfmt.Println(\"こんにちは、\" + name + \" さん！\")\n}",
+      "stdin": "たろう",
+      "expected": "名前を入力してください\nこんにちは、たろう さん！",
+      "explanation": "まず案内が表示され、Scan で読み取った「たろう」があいさつの文に入ります。"
+    }
+  ]
+}

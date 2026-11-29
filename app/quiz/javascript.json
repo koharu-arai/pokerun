@@ -1,0 +1,86 @@
+{
+  "id": "javascript",
+  "label": "JavaScript",
+  "questions": [
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "console.log(7 / 2);",
+      "choices": [
+        "3",
+        "3.5",
+        "4",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "JavaScript の割り算は小数の計算なので 3.5 になります（C++ の整数どうしの割り算とは違います）。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "let x = 5;\nx++;\nconsole.log(x);",
+      "choices": [
+        "5",
+        "6",
+        "エラーになる",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "x++ で x が 1 増えて 6 になります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "console.log(\"3\" + 5);",
+      "choices": [
+        "8",
+        "35",
+        "エラーになる",
+        "3 5"
+      ],
+      "answer": 1,
+      "explanation": "片方が文字列のときの + は「文字をつなげる」働きになります。\"3\" と 5 がつながって \"35\" と表示されます。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "for (let i = 1; i <= 3; i++) {\n  console.log(i + \"回目\");\n}",
+      "choices": [
+        "1回目\n2回目",
+        "0回目\n1回目\n2回目",
+        "1回目\n2回目\n3回目",
+        "1回目\n2回目\n3回目\n4回目"
+      ],
+      "answer": 2,
+      "explanation": "i が 1、2、3 のときに表示されます。条件 i <= 3 が偽になる i = 4 で終わります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));",
+      "choices": [
+        "23",
+        "5",
+        "エラーになる",
+        "何も表示されない"
+      ],
+      "answer": 1,
+      "explanation": "add(2, 3) は 2 + 3 = 5 を返します。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "let total = 0;\nfor (let i = 1; i <= 5; i++) {\n  total += i;\n}\nconsole.log(total);",
+      "expected": "15",
+      "explanation": "1 + 2 + 3 + 4 + 5 = 15 です。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムに「たろう」と入力したときの実行結果（標準出力）を書いてください。",
+      "code": "const input = require(\"fs\").readFileSync(0, \"utf8\").trim();\nconsole.log(\"こんにちは、\" + input + \"さん！\");",
+      "stdin": "たろう",
+      "expected": "こんにちは、たろうさん！",
+      "explanation": "読み取った入力「たろう」が、あいさつの文の中に入ります。"
+    }
+  ]
+}

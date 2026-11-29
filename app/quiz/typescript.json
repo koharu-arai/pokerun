@@ -1,0 +1,86 @@
+{
+  "id": "typescript",
+  "label": "TypeScript",
+  "questions": [
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "let a: number = 7;\nlet b: number = 2;\nconsole.log(a / b);",
+      "choices": [
+        "3",
+        "3.5",
+        "4",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "number 型の割り算は小数の計算なので 3.5 になります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "let message: string = \"点数\";\nlet score: number = 90;\nconsole.log(message + \"は\" + score + \"点\");",
+      "choices": [
+        "点数は90点",
+        "点数 は 90 点",
+        "エラーになる",
+        "点数はscore点"
+      ],
+      "answer": 0,
+      "explanation": "文字列どうし（数値も文字に変わって）つながり、「点数は90点」と表示されます。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "for (let i: number = 1; i <= 3; i++) {\n  console.log(i + \"回目\");\n}",
+      "choices": [
+        "1回目\n2回目",
+        "0回目\n1回目\n2回目",
+        "1回目\n2回目\n3回目",
+        "1回目\n2回目\n3回目\n4回目"
+      ],
+      "answer": 2,
+      "explanation": "i が 1、2、3 のときに表示されます。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "function add(a: number, b: number): number {\n  return a + b;\n}\nconsole.log(add(4, 5));",
+      "choices": [
+        "45",
+        "9",
+        "エラーになる",
+        "何も表示されない"
+      ],
+      "answer": 1,
+      "explanation": "add(4, 5) は 4 + 5 = 9 を返します。引数と戻り値に型を書くのが TypeScript の特徴です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "let score: number = 75;\nif (score >= 60) {\n  console.log(\"合格です\");\n} else {\n  console.log(\"不合格です\");\n}",
+      "choices": [
+        "合格です",
+        "不合格です",
+        "何も表示されない",
+        "エラーになる"
+      ],
+      "answer": 0,
+      "explanation": "score は 75 で 60 以上なので、if の中の「合格です」が表示されます。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "let total: number = 0;\nfor (let i: number = 1; i <= 5; i++) {\n  total += i;\n}\nconsole.log(total);",
+      "expected": "15",
+      "explanation": "1 + 2 + 3 + 4 + 5 = 15 です。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムに「たろう」と入力したときの実行結果（標準出力）を書いてください。",
+      "code": "declare const require: any;\nconst fs = require(\"fs\");\nconst input: string = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(\"こんにちは、\" + input + \"さん！\");",
+      "stdin": "たろう",
+      "expected": "こんにちは、たろうさん！",
+      "explanation": "読み取った入力「たろう」が、あいさつの文の中に入ります。"
+    }
+  ]
+}

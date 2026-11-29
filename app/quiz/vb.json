@@ -1,0 +1,86 @@
+{
+  "id": "vb",
+  "label": "Visual Basic",
+  "questions": [
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "Module Program\n    Sub Main()\n        Console.WriteLine(7 \\ 2)\n    End Sub\nEnd Module",
+      "choices": [
+        "3.5",
+        "3",
+        "4",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "Visual Basic の \\ は整数の割り算（商）です。7 \\ 2 = 3 になります。普通の / だと 3.5 になります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "Module Program\n    Sub Main()\n        Dim price As Integer = 150\n        Dim count As Integer = 3\n        Console.WriteLine(\"合計は \" & price * count & \" 円です\")\n    End Sub\nEnd Module",
+      "choices": [
+        "合計は 150 円です",
+        "合計は 450 円です",
+        "合計は 1503 円です",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "& は文字をつなげる記号です。掛け算が先に計算されるので、150 × 3 = 450 が入り「合計は 450 円です」になります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "Module Program\n    Sub Main()\n        For i As Integer = 1 To 3\n            Console.WriteLine(i & \" 回目\")\n        Next\n    End Sub\nEnd Module",
+      "choices": [
+        "1 回目\n2 回目",
+        "0 回目\n1 回目\n2 回目",
+        "1 回目\n2 回目\n3 回目",
+        "1 回目\n2 回目\n3 回目\n4 回目"
+      ],
+      "answer": 2,
+      "explanation": "For i = 1 To 3 は、i が 1、2、3 のときに繰り返します（3 も含みます）。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "Module Program\n    Sub Main()\n        Dim score As Integer = 85\n        If score >= 80 Then\n            Console.WriteLine(\"合格です！\")\n        Else\n            Console.WriteLine(\"もう少しがんばりましょう\")\n        End If\n    End Sub\nEnd Module",
+      "choices": [
+        "合格です！",
+        "もう少しがんばりましょう",
+        "何も表示されない",
+        "エラーになる"
+      ],
+      "answer": 0,
+      "explanation": "score は 85 で 80 以上なので、If の中の「合格です！」が表示されます。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "Module Program\n    Function Add(a As Integer, b As Integer) As Integer\n        Return a + b\n    End Function\n\n    Sub Main()\n        Dim result As Integer = Add(10, 25)\n        Console.WriteLine(\"10 + 25 = \" & result)\n    End Sub\nEnd Module",
+      "choices": [
+        "10 + 25 = 1025",
+        "10 + 25 = 35",
+        "35",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "Add(10, 25) は 35 を返し、& で文字とつながって「10 + 25 = 35」と表示されます。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "Module Program\n    Sub Main()\n        Dim total As Integer = 0\n        For i As Integer = 1 To 5\n            total += i\n        Next\n        Console.WriteLine(total)\n    End Sub\nEnd Module",
+      "expected": "15",
+      "explanation": "1 + 2 + 3 + 4 + 5 = 15 です。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムに「たろう」と入力したときの実行結果（標準出力）を書いてください。",
+      "code": "Module Program\n    Sub Main()\n        Console.WriteLine(\"名前を入力してください\")\n        Dim name As String = Console.ReadLine()\n        Console.WriteLine(\"こんにちは、\" & name & \" さん！\")\n    End Sub\nEnd Module",
+      "stdin": "たろう",
+      "expected": "名前を入力してください\nこんにちは、たろう さん！",
+      "explanation": "まず案内が表示され、ReadLine で読み取った「たろう」があいさつの文に入ります。"
+    }
+  ]
+}

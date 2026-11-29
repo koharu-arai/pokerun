@@ -1,0 +1,86 @@
+{
+  "id": "java",
+  "label": "Java",
+  "questions": [
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(7 / 2);\n    }\n}",
+      "choices": [
+        "3.5",
+        "3",
+        "4",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "整数どうしの割り算は小数部分が切り捨てられるので 3 です（C++ と同じルール）。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 5;\n        x++;\n        System.out.println(x);\n    }\n}",
+      "choices": [
+        "5",
+        "6",
+        "エラーになる",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "x++ で x が 1 増えて 6 になります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"合計は\" + 3 + 5 + \"円\");\n    }\n}",
+      "choices": [
+        "合計は8円",
+        "合計は35円",
+        "エラーになる",
+        "合計は 8 円"
+      ],
+      "answer": 1,
+      "explanation": "文字列と + でつなぐと、数値も文字として左から順につながっていきます。\"合計は\" + 3 で「合計は3」になり、さらに 5 がつながって「合計は35円」です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 3; i++) {\n            System.out.println(i + \"回目\");\n        }\n    }\n}",
+      "choices": [
+        "1回目\n2回目",
+        "0回目\n1回目\n2回目",
+        "1回目\n2回目\n3回目",
+        "1回目\n2回目\n3回目\n4回目"
+      ],
+      "answer": 2,
+      "explanation": "i が 1、2、3 のときに表示されます。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(3, 4));\n    }\n}",
+      "choices": [
+        "34",
+        "7",
+        "エラーになる",
+        "何も表示されない"
+      ],
+      "answer": 1,
+      "explanation": "add(3, 4) は 3 + 4 = 7 を返します。Java では関数のことをメソッドと呼びます。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int total = 0;\n        for (int i = 1; i <= 5; i++) {\n            total += i;\n        }\n        System.out.println(total);\n    }\n}",
+      "expected": "15",
+      "explanation": "1 + 2 + 3 + 4 + 5 = 15 です。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムに「たろう」と入力したときの実行結果（標準出力）を書いてください。",
+      "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String name = scanner.nextLine();\n        System.out.println(\"こんにちは、\" + name + \"さん！\");\n    }\n}",
+      "stdin": "たろう",
+      "expected": "こんにちは、たろうさん！",
+      "explanation": "Scanner で読み取った「たろう」が、あいさつの文の中に入ります。"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "ruby",
+  "label": "Ruby",
+  "questions": [
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "puts 7 / 2",
+      "choices": [
+        "3.5",
+        "3",
+        "4",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "Ruby の整数どうしの割り算は、小数部分が切り捨てられて 3 になります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "price = 150\ncount = 3\nputs \"合計は #{price * count} 円です\"",
+      "choices": [
+        "合計は 150 円です",
+        "合計は #{price * count} 円です",
+        "合計は 450 円です",
+        "エラーになる"
+      ],
+      "answer": 2,
+      "explanation": "#{ } の中は計算されてから文字に入ります。150 × 3 = 450 なので「合計は 450 円です」です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "3.times do |i|\n  puts i\nend",
+      "choices": [
+        "0\n1\n2",
+        "1\n2\n3",
+        "1\n2",
+        "0\n1\n2\n3"
+      ],
+      "answer": 0,
+      "explanation": "times の i は 0 から始まります。3 回の繰り返しで 0、1、2 が表示されます。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "score = 85\nif score >= 80\n  puts \"合格です！\"\nelse\n  puts \"もう少しがんばりましょう\"\nend",
+      "choices": [
+        "合格です！",
+        "もう少しがんばりましょう",
+        "何も表示されない",
+        "エラーになる"
+      ],
+      "answer": 0,
+      "explanation": "score は 85 で 80 以上なので、if の中の「合格です！」が表示されます。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "def add(a, b)\n  a + b\nend\n\nputs add(10, 25)",
+      "choices": [
+        "1025",
+        "35",
+        "エラーになる",
+        "何も表示されない"
+      ],
+      "answer": 1,
+      "explanation": "Ruby では return を書かなくても、最後に計算した値が戻り値になります。10 + 25 = 35 です。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "total = 0\n(1..5).each do |i|\n  total += i\nend\nputs total",
+      "expected": "15",
+      "explanation": "1 + 2 + 3 + 4 + 5 = 15 です。(1..5) は 1 から 5 までの範囲です。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムに「たろう」と入力したときの実行結果（標準出力）を書いてください。",
+      "code": "name = gets.chomp\nputs \"こんにちは、#{name} さん！\"",
+      "stdin": "たろう",
+      "expected": "こんにちは、たろう さん！",
+      "explanation": "gets で読み取った「たろう」が、#{name} の場所に入ります。"
+    }
+  ]
+}

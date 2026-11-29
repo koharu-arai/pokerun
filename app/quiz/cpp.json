@@ -1,0 +1,341 @@
+{
+  "id": "cpp",
+  "label": "C++",
+  "questions": [
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 3;\n    int y = ++x;\n    cout << x << \" \" << y << endl;\n    return 0;\n}\n",
+      "choices": [
+        "3 4",
+        "4 4",
+        "4 3",
+        "3 3"
+      ],
+      "answer": 1,
+      "explanation": "++x は「先に x を1増やしてから使う」前置です。x は 4 になり、y にも増えたあとの 4 が入ります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 3;\n    int y = x++;\n    cout << x << \" \" << y << endl;\n    return 0;\n}\n",
+      "choices": [
+        "4 4",
+        "3 4",
+        "4 3",
+        "3 3"
+      ],
+      "answer": 2,
+      "explanation": "x++ は「今の値を使ってから、x を1増やす」後置です。y には増やす前の 3 が入り、そのあと x が 4 になります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 5;\n    cout << x-- << endl;\n    cout << x << endl;\n    return 0;\n}\n",
+      "choices": [
+        "5\n4",
+        "4\n4",
+        "5\n5",
+        "4\n5"
+      ],
+      "answer": 0,
+      "explanation": "x-- は表示に使ったあとで減ります。1行目は 5 が表示されてから x が 4 になるので、2行目は 4 です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 5;\n    int a = x++;\n    int b = ++x;\n    cout << a << \" \" << b << \" \" << x << endl;\n    return 0;\n}\n",
+      "choices": [
+        "5 6 6",
+        "6 7 7",
+        "5 7 7",
+        "6 6 7"
+      ],
+      "answer": 2,
+      "explanation": "a = x++ で a は 5、そのあと x は 6 に。b = ++x で先に x が 7 になってから b は 7。最後の x も 7 です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << 7 / 2 << \" \" << 7 % 2 << \" \" << 8 / 3 << endl;\n    return 0;\n}\n",
+      "choices": [
+        "3.5 1 2.6",
+        "3 1 2",
+        "4 1 3",
+        "3 2 2"
+      ],
+      "answer": 1,
+      "explanation": "整数どうしの割り算は小数部分が切り捨てられます（7 / 2 = 3、8 / 3 = 2）。% は割り算の余りです（7 % 2 = 1）。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double d = (double)7 / 2;\n    cout << d << endl;\n    return 0;\n}\n",
+      "choices": [
+        "3",
+        "3.5",
+        "4",
+        "エラーになる"
+      ],
+      "answer": 1,
+      "explanation": "(double) というキャストで 7 を先に小数に変えてから割るので、7.0 / 2 = 3.5 になります。キャストしないと 7 / 2 = 3（整数の割り算）です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 5;\n    if (x > 10);\n        cout << \"大きい\" << endl;\n    cout << \"終わり\" << endl;\n    return 0;\n}\n",
+      "choices": [
+        "終わり",
+        "大きい\n終わり",
+        "何も表示されない",
+        "コンパイルエラーになる"
+      ],
+      "answer": 1,
+      "explanation": "if の直後のセミコロンは「何もしない文」になり、if はそこで終わります。次の「大きい」は条件と関係なく実行されてしまう、定番の落とし穴です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 0;\n    if (x = 5) {\n        cout << \"真\" << endl;\n    } else {\n        cout << \"偽\" << endl;\n    }\n    return 0;\n}\n",
+      "choices": [
+        "真",
+        "偽",
+        "コンパイルエラーになる",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "x = 5 は代入で、条件式の値は代入した 5 になります。0 以外は「真」なので「真」が表示されます。等しいか比べるときは == を使います。"
+    },
+    {
+      "type": "choice",
+      "question": "条件式 !(a > 3 && b < 5) と、意味が同じものはどれですか？",
+      "choices": [
+        "a <= 3 || b >= 5",
+        "a <= 3 && b >= 5",
+        "a > 3 || b < 5",
+        "a >= 3 || b <= 5"
+      ],
+      "answer": 0,
+      "explanation": "ド・モルガンの法則です。!(A && B) は (!A || !B) と同じ意味になります。> の否定は <=、< の否定は >= です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 10; i++) {\n        if (i == 4) break;\n        cout << i << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n",
+      "choices": [
+        "1 2 3",
+        "1 2 3 4",
+        "1 2 3 5 6 7 8 9 10",
+        "1 2 3 4 5 6 7 8 9 10"
+      ],
+      "answer": 0,
+      "explanation": "break は繰り返しをその場で終了します。i が 4 になった時点でループを抜けるので、4 は表示されません。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) continue;\n        cout << i << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n",
+      "choices": [
+        "1 2 4 5",
+        "1 2",
+        "1 2 3 4 5",
+        "1 2 4"
+      ],
+      "answer": 0,
+      "explanation": "continue はその回の残りだけを飛ばします。i が 3 の回だけ表示が飛ばされ、ループ自体は最後まで続きます。break との違いに注意です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int i = 0;\n    while (i < 3) {\n        cout << i << \" \";\n        i++;\n    }\n    cout << endl;\n    return 0;\n}\n",
+      "choices": [
+        "0 1 2",
+        "1 2 3",
+        "0 1 2 3",
+        "無限ループになる"
+      ],
+      "answer": 0,
+      "explanation": "条件 i < 3 が真の間だけ繰り返します。i が 0、1、2 のとき表示され、3 になると条件が偽になって終わります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[4] = {3, 5, 2, 6};\n    int sum = 0;\n    for (int i = 0; i < 4; i++) {\n        sum += a[i];\n    }\n    cout << sum << endl;\n    return 0;\n}\n",
+      "choices": [
+        "15",
+        "16",
+        "14",
+        "コンパイルエラーになる"
+      ],
+      "answer": 1,
+      "explanation": "3 + 5 + 2 + 6 = 16 です。sum += a[i] で要素を1つずつ足し込んでいます。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[3] = {10, 20, 30};\n    cout << a[0] + a[2] << endl;\n    return 0;\n}\n",
+      "choices": [
+        "30",
+        "50",
+        "40",
+        "60"
+      ],
+      "answer": 2,
+      "explanation": "配列の添字は 0 から始まります。a[0] は 10、a[2] は 30 なので、合計は 40 です。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[5] = {4, 9, 2, 7, 5};\n    int mx = a[0];\n    for (int i = 1; i < 5; i++) {\n        if (a[i] > mx) mx = a[i];\n    }\n    cout << mx << endl;\n    return 0;\n}\n",
+      "choices": [
+        "4",
+        "7",
+        "9",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "「暫定の最大値」を持っておき、より大きい値が来たら更新する型です。mx は 4 → 9 と更新され、最後まで 9 が残ります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nint x = 100;\n\nint main() {\n    int x = 5;\n    cout << x << endl;\n    return 0;\n}\n",
+      "choices": [
+        "100",
+        "5",
+        "コンパイルエラーになる",
+        "105"
+      ],
+      "answer": 1,
+      "explanation": "関数の中で宣言した変数が優先されます（有効範囲が内側のもの）。外側の x = 100 は内側の x に隠れて見えなくなります。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nvoid swap(int a, int b) {\n    int t = a;\n    a = b;\n    b = t;\n}\n\nint main() {\n    int x = 3, y = 7;\n    swap(x, y);\n    cout << x << \" \" << y << endl;\n    return 0;\n}\n",
+      "choices": [
+        "7 3",
+        "3 7",
+        "コンパイルエラーになる",
+        "0 0"
+      ],
+      "answer": 1,
+      "explanation": "値渡しでは、関数に渡されるのは値のコピーです。関数の中で入れ替えても、呼び出し元の x と y は変わりません。元の変数を変えたいときは参照渡し（int&）を使います。"
+    },
+    {
+      "type": "choice",
+      "question": "次のプログラムを実行すると、どう表示されますか？",
+      "code": "#include <iostream>\nusing namespace std;\n\nvoid count() {\n    static int n = 0;\n    n++;\n    cout << n << \" \";\n}\n\nint main() {\n    count();\n    count();\n    count();\n    cout << endl;\n    return 0;\n}\n",
+      "choices": [
+        "1 1 1",
+        "0 0 0",
+        "1 2 3",
+        "コンパイルエラーになる"
+      ],
+      "answer": 2,
+      "explanation": "static なローカル変数は、関数を抜けても値が残り続けます（初期化は最初の1回だけ）。呼ばれるたびに 1、2、3 と増えていきます。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int i = 1;\n    while (true) {\n        if (i > 3) break;\n        cout << i << endl;\n        i++;\n    }\n    return 0;\n}\n",
+      "expected": "1\n2\n3",
+      "explanation": "while (true) は無限ループですが、i が 4 になったら break で抜けます。表示されるのは 1、2、3 です。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "#include <iostream>\nusing namespace std;\n\nvoid swap(int& a, int& b) {\n    int t = a;\n    a = b;\n    b = t;\n}\n\nint main() {\n    int x = 3, y = 7;\n    swap(x, y);\n    cout << x << \" \" << y << endl;\n    return 0;\n}\n",
+      "expected": "7 3",
+      "explanation": "引数を int&（参照）にすると、関数の中で元の変数そのものを書き換えられます。x と y が入れ替わって「7 3」になります。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[2][2] = {{1, 2}, {3, 4}};\n    int b[2][2] = {{5, 6}, {7, 8}};\n    int c[2][2] = {{0, 0}, {0, 0}};\n    for (int i = 0; i < 2; i++) {\n        for (int j = 0; j < 2; j++) {\n            for (int k = 0; k < 2; k++) {\n                c[i][j] += a[i][k] * b[k][j];\n            }\n        }\n    }\n    for (int i = 0; i < 2; i++) {\n        cout << c[i][0] << \" \" << c[i][1] << endl;\n    }\n    return 0;\n}\n",
+      "expected": "19 22\n43 50",
+      "explanation": "行列の積です。c[i][j] += a[i][k] * b[k][j] の形で足し込みます（c[0][0] = 1×5 + 2×7 = 19）。= で上書きすると最後の項だけになってしまうので、+= がポイントです。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[4] = {1, 2, 3, 4};\n    for (int i = 0; i < 2; i++) {\n        int t = a[i];\n        a[i] = a[3 - i];\n        a[3 - i] = t;\n    }\n    for (int i = 0; i < 4; i++) {\n        cout << a[i] << \" \";\n    }\n    cout << endl;\n    return 0;\n}\n",
+      "expected": "4 3 2 1",
+      "explanation": "値の交換には退避用の変数 t が必要です。両端の要素どうしを入れ替えていくと、配列が反転して「4 3 2 1」になります。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int i = 10;\n    do {\n        cout << i << endl;\n        i++;\n    } while (i < 5);\n    return 0;\n}\n",
+      "expected": "10",
+      "explanation": "do-while は条件を後ろで調べるので、条件が最初から偽（10 < 5 は偽）でも、最低1回は実行されます。表示されるのは最初の 10 だけです。"
+    },
+    {
+      "type": "output",
+      "question": "次のプログラムの実行結果（標準出力）を書いてください。",
+      "code": "#include <iostream>\nusing namespace std;\n\nint twice(int n);\n\nint main() {\n    cout << twice(21) << endl;\n    return 0;\n}\n\nint twice(int n) {\n    return n * 2;\n}\n",
+      "expected": "42",
+      "explanation": "main より後ろに関数を定義するときは、前にプロトタイプ宣言（int twice(int n);）を書きます。twice(21) は 42 を返します。"
+    },
+    {
+      "type": "code",
+      "question": "2つの整数を入力して、大きい方を表示するプログラムを書いてください（2つが同じ場合は、その値を表示してください）。",
+      "exampleStdin": "4 9",
+      "exampleOutput": "9",
+      "stdin": "12 7",
+      "expected": "12",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // ここにコードを書こう\n    return 0;\n}\n",
+      "explanation": "if 文で比べて大きい方を表示します（例：if (a > b) cout << a; else cout << b;）。判定には例と別の入力を使うので、決め打ちはできません。"
+    },
+    {
+      "type": "code",
+      "question": "整数 n を入力して、1 から n までの合計を表示するプログラムを書いてください。",
+      "exampleStdin": "10",
+      "exampleOutput": "55",
+      "stdin": "100",
+      "expected": "5050",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // ここにコードを書こう\n    return 0;\n}\n",
+      "explanation": "for 文で i を 1 から n まで回し、sum += i で足し込みます。"
+    },
+    {
+      "type": "code",
+      "question": "最初に整数 n、次に n 個の整数が入力されます。その中の最大値を表示するプログラムを書いてください。",
+      "exampleStdin": "5\n3 8 1 9 4",
+      "exampleOutput": "9",
+      "stdin": "6\n12 5 30 7 30 18",
+      "expected": "30",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // ここにコードを書こう\n    return 0;\n}\n",
+      "explanation": "最初の値を「暫定の最大値」にして、残りを1つずつ比べて大きい方に更新していきます。"
+    },
+    {
+      "type": "code",
+      "question": "2つの整数を入力して、参照渡し（int&）の swap 関数を使って値を入れ替え、表示するプログラムを書いてください。",
+      "exampleStdin": "3 7",
+      "exampleOutput": "7 3",
+      "stdin": "15 2",
+      "expected": "2 15",
+      "starter": "#include <iostream>\nusing namespace std;\n\n// swap 関数はここに書こう\n\nint main() {\n    // ここにコードを書こう\n    return 0;\n}\n",
+      "explanation": "void swap(int& a, int& b) のように参照で受けると、元の変数を入れ替えられます。交換には退避用の変数を使います。"
+    },
+    {
+      "type": "code",
+      "question": "整数 n を入力して、1 から n までの偶数だけを合計して表示するプログラムを書いてください。",
+      "exampleStdin": "10",
+      "exampleOutput": "30",
+      "stdin": "7",
+      "expected": "12",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // ここにコードを書こう\n    return 0;\n}\n",
+      "explanation": "i % 2 == 0 のときだけ足す、または i を 2 ずつ増やす、どちらの書き方でもできます（10 までなら 2+4+6+8+10 = 30）。"
+    },
+    {
+      "type": "code",
+      "question": "整数 n を入力して、n の階乗（n! = 1 × 2 × … × n）を表示するプログラムを書いてください。",
+      "exampleStdin": "5",
+      "exampleOutput": "120",
+      "stdin": "6",
+      "expected": "720",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // ここにコードを書こう\n    return 0;\n}\n",
+      "explanation": "答えを入れる変数を 1 で初期化し、for 文で 2 から n まで順に掛けていきます（合計のときと初期値が違うのがポイント）。"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ const CodeEditor = dynamic(() => import("./CodeEditor"), {
 
 const LearnPanel = dynamic(() => import("./LearnPanel"), { ssr: false });
 
+const QuizPanel = dynamic(() => import("./QuizPanel"), { ssr: false });
+
 const SavedPanel = dynamic(() => import("./SavedPanel"), { ssr: false });
 
 type LangDef = {
@@ -181,6 +183,7 @@ export default function Home() {
   const [result, setResult] = useState<RunResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [learnOpen, setLearnOpen] = useState(false);
+  const [quizOpen, setQuizOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
   const hydratedRef = useRef(false);
 
@@ -322,8 +325,19 @@ export default function Home() {
           >
             📚 学ぶ
           </button>
+          <button
+            type="button"
+            className="learn-open-btn"
+            onClick={() => setQuizOpen(true)}
+          >
+            ✏️ 練習
+          </button>
         </div>
       </header>
+
+      {quizOpen && (
+        <QuizPanel initialLang={langId} onClose={() => setQuizOpen(false)} />
+      )}
 
       {learnOpen && (
         <LearnPanel
