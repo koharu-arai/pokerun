@@ -8,6 +8,7 @@
     "@codemirror/lang-rust": "^6.0.2",
     "@codemirror/legacy-modes": "^6.5.1",
     "@codemirror/theme-one-dark": "^6.1.2",
+    "@sentry/nextjs": "^11.21.0",
     "codemirror": "^6.0.1",
     "next": "^15.1.6",
     "react": "^19.0.0",
