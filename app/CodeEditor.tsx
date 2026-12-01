@@ -3,43 +3,73 @@
 import { useEffect, useRef } from "react";
 import { EditorView, keymap } from "@codemirror/view";
 import { Compartment, EditorState } from "@codemirror/state";
+import type { Extension } from "@codemirror/state";
 import { basicSetup } from "codemirror";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { indentWithTab } from "@codemirror/commands";
 import { StreamLanguage } from "@codemirror/language";
-import { cpp } from "@codemirror/lang-cpp";
-import { python } from "@codemirror/lang-python";
-import { javascript } from "@codemirror/lang-javascript";
-import { java } from "@codemirror/lang-java";
-import { rust } from "@codemirror/lang-rust";
-import { go } from "@codemirror/lang-go";
-import { ruby } from "@codemirror/legacy-modes/mode/ruby";
-import { vb } from "@codemirror/legacy-modes/mode/vb";
 
-export function languageExtension(lang: string) {
+// 言語パックは初期バンドルから外し、選択された言語だけを動的に読み込む（速度改善）
+const extensionCache = new Map<string, Extension>();
+
+export async function loadLanguageExtension(lang: string): Promise<Extension> {
+  const hit = extensionCache.get(lang);
+  if (hit) return hit;
+  let ext: Extension;
   switch (lang) {
     case "cpp":
-    case "c":
-      return cpp();
-    case "python":
-      return python();
-    case "javascript":
-      return javascript();
-    case "typescript":
-      return javascript({ typescript: true });
-    case "java":
-      return java();
-    case "rust":
-      return rust();
-    case "go":
-      return go();
-    case "ruby":
-      return StreamLanguage.define(ruby);
-    case "vb":
-      return StreamLanguage.define(vb);
-    default:
-      return cpp();
+    case "c": {
+      const m = await import("@codemirror/lang-cpp");
+      ext = m.cpp();
+      break;
+    }
+    case "python": {
+      const m = await import("@codemirror/lang-python");
+      ext = m.python();
+      break;
+    }
+    case "javascript": {
+      const m = await import("@codemirror/lang-javascript");
+      ext = m.javascript();
+      break;
+    }
+    case "typescript": {
+      const m = await import("@codemirror/lang-javascript");
+      ext = m.javascript({ typescript: true });
+      break;
+    }
+    case "java": {
+      const m = await import("@codemirror/lang-java");
+      ext = m.java();
+      break;
+    }
+    case "rust": {
+      const m = await import("@codemirror/lang-rust");
+      ext = m.rust();
+      break;
+    }
+    case "go": {
+      const m = await import("@codemirror/lang-go");
+      ext = m.go();
+      break;
+    }
+    case "ruby": {
+      const m = await import("@codemirror/legacy-modes/mode/ruby");
+      ext = StreamLanguage.define(m.ruby);
+      break;
+    }
+    case "vb": {
+      const m = await import("@codemirror/legacy-modes/mode/vb");
+      ext = StreamLanguage.define(m.vb);
+      break;
+    }
+    default: {
+      const m = await import("@codemirror/lang-cpp");
+      ext = m.cpp();
+    }
   }
+  extensionCache.set(lang, ext);
+  return ext;
 }
 
 type Props = {
@@ -55,9 +85,12 @@ export default function CodeEditor({ value, language, onChange }: Props) {
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
   const lastValueRef = useRef(value);
+  const languageRef = useRef(language);
+  languageRef.current = language;
 
   useEffect(() => {
     if (!hostRef.current) return;
+    const initialLang = languageRef.current;
     const view = new EditorView({
       parent: hostRef.current,
       state: EditorState.create({
@@ -66,7 +99,7 @@ export default function CodeEditor({ value, language, onChange }: Props) {
           basicSetup,
           oneDark,
           keymap.of([indentWithTab]),
-          langCompRef.current.of(languageExtension(language)),
+          langCompRef.current.of(extensionCache.get(initialLang) ?? []),
           EditorView.updateListener.of((u) => {
             if (u.docChanged) {
               const v = u.state.doc.toString();
@@ -87,6 +120,14 @@ export default function CodeEditor({ value, language, onChange }: Props) {
       }),
     });
     viewRef.current = view;
+    // 初期言語のパックを読み込み次第ハイライトを適用する
+    loadLanguageExtension(initialLang).then((ext) => {
+      if (viewRef.current === view && languageRef.current === initialLang) {
+        view.dispatch({
+          effects: langCompRef.current.reconfigure(ext),
+        });
+      }
+    });
     return () => {
       view.destroy();
       viewRef.current = null;
@@ -94,11 +135,19 @@ export default function CodeEditor({ value, language, onChange }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 言語切替: ハイライトを差し替える
+  // 言語切替: パックを読み込んでからハイライトを差し替える
   useEffect(() => {
-    viewRef.current?.dispatch({
-      effects: langCompRef.current.reconfigure(languageExtension(language)),
+    let alive = true;
+    loadLanguageExtension(language).then((ext) => {
+      if (alive && viewRef.current) {
+        viewRef.current.dispatch({
+          effects: langCompRef.current.reconfigure(ext),
+        });
+      }
     });
+    return () => {
+      alive = false;
+    };
   }, [language]);
 
   // 言語切替などで外部からコードが差し替わった場合に反映する
