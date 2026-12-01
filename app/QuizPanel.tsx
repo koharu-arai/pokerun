@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { QUIZ_DATA } from "./quiz/index";
+import { normalize } from "./quiz/normalize";
 import type {
   ChoiceQuestion,
   CodeQuestion,
@@ -15,15 +16,6 @@ type Props = {
 };
 
 type Filter = "all" | "choice" | "written";
-
-/** 出力の比較用：行末の空白と全体の前後の空白・改行をそろえる */
-const normalize = (s: string): string =>
-  s
-    .replace(/\r\n/g, "\n")
-    .split("\n")
-    .map((l) => l.replace(/[ \t]+$/g, ""))
-    .join("\n")
-    .trim();
 
 const typeLabel = (q: QuizQuestion): string =>
   q.type === "choice"
